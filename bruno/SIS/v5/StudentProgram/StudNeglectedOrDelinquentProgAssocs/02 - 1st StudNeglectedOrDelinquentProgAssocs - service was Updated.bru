@@ -36,10 +36,10 @@ assert {
   res.body.neglectedOrDelinquentProgramDescriptor: isNotEmpty
   res.body.neglectedOrDelinquentProgramServices: isArray
   res.body.neglectedOrDelinquentProgramServices: isNotEmpty
-  res.body.neglectedOrDelinquentProgramServices[0].neglectedOrDelinquentProgra
-  res.body.neglectedOrDelinquentProgramServices[0].neglectedOrDelinquentProgra
+  res.body.neglectedOrDelinquentProgramServices[0].neglectedOrDelinquentProgramServiceDescriptor: isString
+  res.body.neglectedOrDelinquentProgramServices[0].neglectedOrDelinquentProgramServiceDescriptor: isNotEmpty
   res.body.neglectedOrDelinquentProgramServices[0].serviceBeginDate: isString
-  res.body.neglectedOrDelinquentProgramServices[0].serviceBeginDate: isNotEmpt
+  res.body.neglectedOrDelinquentProgramServices[0].serviceBeginDate: isNotEmpty
   res.body.neglectedOrDelinquentProgramServices[0].primaryIndicator: isDefined
 }
 
