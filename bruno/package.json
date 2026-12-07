@@ -4,7 +4,7 @@
     "dayjs": "^1.11.19"
   },
   "devDependencies": {
-    "simple-git-hooks": "^2.11.1"
+    "simple-git-hooks": "^2.14.0"
   },
   "name": "certification",
   "version": "1.0.0",
