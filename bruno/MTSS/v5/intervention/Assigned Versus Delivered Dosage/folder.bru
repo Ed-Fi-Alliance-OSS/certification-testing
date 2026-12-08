@@ -33,6 +33,7 @@ docs {
   
   * studentReference, interventionReference, eventDate, attendanceEventCategoryDescriptor present.
   * `interventionDuration` is a number >= 0 on attended categories; other categories may send 0 or leave it out (counted as 0).
+    Attended categories are In Attendance, Present, Partial, Tardy and Early departure, matched by code value in any namespace; any other category, including your own (for example `uri://vendor/…#Attended`), is treated as not attended.
   * `eventDate` is within the intervention's `beginDate` and `endDate`.
   * The event deleted in "Record Intervention Participation Events" step 6 is not present.
   
