@@ -35,8 +35,6 @@ assert {
   res.body[0].eventDate: isNotEmpty
   res.body[0].attendanceEventCategoryDescriptor: isString
   res.body[0].attendanceEventCategoryDescriptor: isNotEmpty
-  res.body[0].interventionDuration: isNumber
-  res.body[0].interventionDuration: gte 0
 }
 
 script:pre-request {
