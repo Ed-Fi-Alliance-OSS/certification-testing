@@ -47,6 +47,12 @@ test('over-delivery gives negative remaining and >100 percent', () => {
   assert.equal(m.percentDelivered, 150);
 });
 
+test('computeDosageMeasures counts a missing or null duration as 0 delivered minutes', () => {
+  const m = u.computeDosageMeasures(120, [ev('In Attendance', 30), ev('Unexcused Absence', undefined, '2026-09-15'), ev('Excused Absence', null, '2026-09-11')]);
+  assert.equal(m.delivered, 30);
+  assert.equal(m.missed, 2);
+});
+
 test('toDosageVars returns seven flat numbers', () => {
   const v = u.toDosageVars(u.computeDosageMeasures(900, sample, NOT_HELD));
   assert.deepEqual(Object.keys(v).sort(), [
@@ -99,11 +105,35 @@ test('findEventProblems: missing attendanceEventCategoryDescriptor', () => {
   assert.deepEqual(only(e), ['Event #1 (2026-09-08): missing attendanceEventCategoryDescriptor']);
 });
 
-test('findEventProblems: interventionDuration must be a number >= 0; 0 (absence) is valid', () => {
-  const msg = 'Event #1 (2026-09-08): interventionDuration must be a number >= 0 (absences use 0)';
-  assert.deepEqual(only(ev('Present', -1)), [msg]);
-  assert.deepEqual(only(ev('Present', '30')), [msg]);
-  assert.deepEqual(only(ev('Unexcused Absence', 0)), []);
+const ATT = 'Event #1 (2026-09-08): interventionDuration is required for attended categories and must be a number >= 0';
+const SENT = 'Event #1 (2026-09-08): interventionDuration, when sent, must be a number >= 0';
+
+test('findEventProblems: attended categories require a number >= 0', () => {
+  assert.deepEqual(only(ev('Present', -1)), [ATT]);
+  assert.deepEqual(only(ev('Present', '30')), [ATT]);
+  assert.deepEqual(only(ev('In Attendance', undefined)), [ATT]);
+  assert.deepEqual(only(ev('Tardy', null)), [ATT]);
+  assert.deepEqual(only(ev('In Attendance', undefined, '2026-09-08', 'uri://gbisd.edu')), [ATT]);
+  assert.deepEqual(only(ev('Partial', 0)), []);
+});
+
+test('findEventProblems: absences and provider categories accept 0, null or a missing duration', () => {
+  for (const d of [0, null, undefined]) {
+    assert.deepEqual(only(ev('Unexcused Absence', d)), []);
+    assert.deepEqual(only(ev('Excused Absence', d)), []);
+    assert.deepEqual(only({ ...ev('x', d), attendanceEventCategoryDescriptor: NOT_HELD }), []);
+  }
+});
+
+test('findEventProblems: a duration sent on a non-attended event must still be a number >= 0', () => {
+  assert.deepEqual(only(ev('Unexcused Absence', -1)), [SENT]);
+  assert.deepEqual(only(ev('Excused Absence', '0')), [SENT]);
+});
+
+test('isAttendedCategory matches the attended codes in any namespace and casing', () => {
+  assert.equal(u.isAttendedCategory('uri://acme.org/AttendanceEventCategoryDescriptor#early DEPARTURE'), true);
+  assert.equal(u.isAttendedCategory('uri://ed-fi.org/AttendanceEventCategoryDescriptor#Excused Absence'), false);
+  assert.equal(u.isAttendedCategory(undefined), false);
 });
 
 test('findEventProblems: beginDate and endDate are inclusive boundaries', () => {

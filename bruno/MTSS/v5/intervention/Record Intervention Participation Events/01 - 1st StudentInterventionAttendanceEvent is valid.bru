@@ -35,8 +35,6 @@ assert {
   res.body[0].eventDate: isNotEmpty
   res.body[0].attendanceEventCategoryDescriptor: isString
   res.body[0].attendanceEventCategoryDescriptor: isNotEmpty
-  res.body[0].interventionDuration: isNumber
-  res.body[0].interventionDuration: gte 0
 }
 
 script:pre-request {
@@ -52,7 +50,7 @@ script:pre-request {
 }
 
 script:post-response {
-  const { pickSingle, setVars, wipeVars } = require('./utils');
+  const { pickSingle, setVars, wipeVars, interventionDurationProblem } = require('./utils');
   const { logScenario, logSpecStudentInterventionAttendanceEvent } = require('./logging');
   const entityName = 'StudentInterventionAttendanceEvent';
   const scenarioName = this.req.name;
@@ -65,6 +63,11 @@ script:post-response {
       'firstStudentInterventionAttendanceEventCategory'
     ], entityName, true);
   }
+
+  test('interventionDuration, when sent, is a number >= 0 (required for attended categories)', () => {
+    const problem = interventionDurationProblem(single);
+    expect(problem, problem || '').to.equal(null);
+  });
   
   setVars(bru, {
     firstStudentInterventionAttendanceEventUniqueId: single.id,

@@ -205,6 +205,22 @@ function codeValueOf(descriptor) {
   return descriptor.split('#').pop().trim().toLowerCase();
 }
 
+// True when the category is an attended session (any namespace, any casing).
+function isAttendedCategory(descriptor) {
+  return ATTENDED_CODES.includes(codeValueOf(descriptor));
+}
+
+// interventionDuration is required on attended events; any other category may send 0 or leave
+// it out (the ODS/API omits nulls, so missing and null are the same). A value that is sent must be valid.
+function interventionDurationProblem(event) {
+  const d = event ? event.interventionDuration : undefined;
+  const valid = typeof d === 'number' && d >= 0;
+  if (isAttendedCategory(event && event.attendanceEventCategoryDescriptor)) {
+    return valid ? null : 'interventionDuration is required for attended categories and must be a number >= 0';
+  }
+  return d === undefined || d === null || valid ? null : 'interventionDuration, when sent, must be a number >= 0';
+}
+
 // Assigned vs delivered dosage, per the Intervention certification calculation table.
 function computeDosageMeasures(assignedMinutes, events, sessionNotHeldCategory) {
   const notHeldCode = sessionNotHeldCategory ? codeValueOf(sessionNotHeldCategory) : null;
@@ -264,9 +280,8 @@ function findEventProblems(events, { beginDate, endDate, deletedKey } = {}) {
     }
     if (!e.eventDate) problems.push(`${label}: missing eventDate`);
     if (!e.attendanceEventCategoryDescriptor) problems.push(`${label}: missing attendanceEventCategoryDescriptor`);
-    if (typeof e.interventionDuration !== 'number' || e.interventionDuration < 0) {
-      problems.push(`${label}: interventionDuration must be a number >= 0 (absences use 0)`);
-    }
+    const durationProblem = interventionDurationProblem(e);
+    if (durationProblem) problems.push(`${label}: ${durationProblem}`);
     if (e.eventDate && beginDate && e.eventDate < beginDate) problems.push(`${label}: eventDate is before the intervention beginDate ${beginDate}`);
     if (e.eventDate && endDate && e.eventDate > endDate) problems.push(`${label}: eventDate is after the intervention endDate ${endDate}`);
     if (deletedKey && e.eventDate === deletedKey.eventDate
@@ -363,6 +378,8 @@ module.exports = {
   ATTENDED_CODES,
   MISSED_CODES,
   codeValueOf,
+  isAttendedCategory,
+  interventionDurationProblem,
   computeDosageMeasures,
   toDosageVars,
   findEventProblems,
