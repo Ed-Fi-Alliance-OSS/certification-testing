@@ -56,10 +56,16 @@ Each scenario folder has a `scenario.config.json` (schema:
 `../schemas/scenario-config.schema.json`) that records paths, optional steps, and the
 variables the scenario borrows from (`needs`) or shares with (`provides`) other scenarios.
 
-A `needs` entry can name a variable that only an `[optional]` step provides (for example
-the 6th attendance event from "Record Intervention Participation Events" step 08). The
-consuming step treats it as optional and passes without it, so a readiness check (Admin
-App, AC-666) must not block a scenario on variables provided only by optional steps.
+A `needs` entry can name a variable that only an `[optional]` step provides. In "Record
+Intervention Participation Events" these are the `fifth…` (step 07, Excused Absence),
+`sixth…` (step 08, Session Not Held) and `seventh…` (step 09, Unexcused Absence) attendance
+event variables; step 01 clears them at the start of every pass, so a value left from an
+earlier pass is never mistaken for a recorded event. Re-running step 01 therefore starts a
+new pass: re-run steps 07–09 for the events the product still holds. The consuming steps (for example
+"Recovery and Resubmission" steps 05–07 and 13) treat them as optional and pass without
+them. A product that records no absences skips steps 07–09 and must still be able to run
+"Recovery and Resubmission", so a readiness check (Admin App, AC-666) must not block a
+scenario on variables provided only by optional steps.
 
 ## Fields marked CONDITIONAL
 

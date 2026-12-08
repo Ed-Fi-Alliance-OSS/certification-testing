@@ -64,7 +64,7 @@ script:post-response {
   expectChanged(getVar(bru, 'firstStudentInterventionAssociationCohortKey'), cohortKeyOf(current.cohortReference), 'cohortReference');
 
   // This update re-sends the whole association: it is now the latest source for the
-  // diagnosticStatement "Recovery and Resubmission" step 11 expects after synchronization.
+  // diagnosticStatement "Recovery and Resubmission" step 12 expects after synchronization.
   setVars(bru, {
     firstStudentInterventionAssociationDiagnosticStatement: current.diagnosticStatement
   }, entityName);

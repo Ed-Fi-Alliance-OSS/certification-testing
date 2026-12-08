@@ -61,7 +61,7 @@ script:post-response {
   setVars(bru, {
     firstInterventionStaffUniqueIds: joinIds(currentIds),
     // This update re-sends the whole Intervention: it is now the latest source for
-    // the values "Recovery and Resubmission" step 09 expects after synchronization.
+    // the values "Recovery and Resubmission" step 10 expects after synchronization.
     firstInterventionEndDate: current.endDate,
     firstInterventionMaxDosage: current.maxDosage,
     firstInterventionMinDosage: current.minDosage,

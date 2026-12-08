@@ -151,3 +151,15 @@ it('Sample Data expectChanged (SIS behaviour): any different value counts, inclu
   });
   assert.deepEqual(results.map(r => [r.name, r.ok]), [['maxDosage changed', true], ['maxDosage changed', false], ['endDate', true]]);
 });
+
+it('wipeOptionalEventVars deletes every optional-event variable and nothing else', () => {
+  const keep = { firstStudentInterventionAttendanceEventUniqueId: 'a', fourthStudentInterventionAttendanceEventEventDate: '2026-09-12' };
+  const stale = Object.fromEntries((mtss.OPTIONAL_EVENT_VARS || []).map(k => [k, 'stale']));
+  const bru = fakeBru({ ...keep, ...stale });
+  mtss.wipeOptionalEventVars(bru);
+  assert.deepEqual(bru.vars, keep);
+  for (const k of ['fifthStudentInterventionAttendanceEventReason', 'sixthStudentInterventionAttendanceEventUniqueId',
+    'seventhStudentInterventionAttendanceEventCategory', 'sessionNotHeldCategory']) {
+    assert.ok(mtss.OPTIONAL_EVENT_VARS.includes(k), k);
+  }
+});

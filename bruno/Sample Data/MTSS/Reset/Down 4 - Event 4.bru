@@ -22,7 +22,7 @@ script:pre-request {
   const { setVar, resolveCurrentId } = require('./utils');
 
   // Natural-key lookup; when the record doesn't exist, target a missing id so the API answers 404.
-  setVar(bru, 'tempResetUUID', await resolveCurrentId(bru, 'ed-fi/studentInterventionAttendanceEvents', {"studentUniqueId":"99999911","educationOrganizationId":9999999911,"interventionIdentificationCode":"READ-T2-001","eventDate":"2026-09-11", "attendanceEventCategoryDescriptor": "uri://ed-fi.org/AttendanceEventCategoryDescriptor#Unexcused Absence"}, '00000000000000000000000000000000'));
+  setVar(bru, 'tempResetUUID', await resolveCurrentId(bru, 'ed-fi/studentInterventionAttendanceEvents', {"studentUniqueId":"99999911","educationOrganizationId":9999999911,"interventionIdentificationCode":"READ-T2-001","eventDate":"2026-09-12", "attendanceEventCategoryDescriptor": "uri://ed-fi.org/AttendanceEventCategoryDescriptor#In Attendance"}, '00000000000000000000000000000000'));
 }
 
 script:post-response {

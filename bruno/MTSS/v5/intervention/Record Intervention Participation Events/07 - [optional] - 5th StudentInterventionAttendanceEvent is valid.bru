@@ -1,5 +1,5 @@
 meta {
-  name: 07 - 5th StudentInterventionAttendanceEvent is valid
+  name: 07 - [optional] - 5th StudentInterventionAttendanceEvent is valid
   type: http
   seq: 7
 }
@@ -76,7 +76,7 @@ script:post-response {
     fifthStudentInterventionAttendanceEventUniqueId: single.id,
     fifthStudentInterventionAttendanceEventEventDate: single.eventDate,
     fifthStudentInterventionAttendanceEventCategory: single.attendanceEventCategoryDescriptor,
-    // Baseline for "Recovery and Resubmission" step 12 (restored with its reason).
+    // Baseline for "Recovery and Resubmission" step 13 (restored with its reason).
     fifthStudentInterventionAttendanceEventReason: single.attendanceEventReason
   }, entityName);
   

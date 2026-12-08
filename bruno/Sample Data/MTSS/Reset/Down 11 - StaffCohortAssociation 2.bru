@@ -1,7 +1,7 @@
 meta {
-  name: Down 9 - StaffCohortAssociation 1
+  name: Down 11 - StaffCohortAssociation 2
   type: http
-  seq: 9
+  seq: 11
 }
 
 delete {
@@ -22,11 +22,11 @@ script:pre-request {
   const { setVar, resolveCurrentId } = require('./utils');
 
   // Natural-key lookup; when the record doesn't exist, target a missing id so the API answers 404.
-  setVar(bru, 'tempResetUUID', await resolveCurrentId(bru, 'ed-fi/staffCohortAssociations', {"staffUniqueId":"mtss-staff-01","beginDate":"2026-08-24","cohortIdentifier":"READ-T2-001-GRP-A","educationOrganizationId":9999999911}, '00000000000000000000000000000000'));
+  setVar(bru, 'tempResetUUID', await resolveCurrentId(bru, 'ed-fi/staffCohortAssociations', {"staffUniqueId":"mtss-staff-02","beginDate":"2026-08-24","cohortIdentifier":"READ-T2-001-GRP-A","educationOrganizationId":9999999911}, '00000000000000000000000000000000'));
 }
 
 script:post-response {
-  console.log(res.status === 204 ? 'StaffCohortAssociation 1 was deleted.' : 'StaffCohortAssociation 1 was not present.');
+  console.log(res.status === 204 ? 'StaffCohortAssociation 2 was deleted.' : 'StaffCohortAssociation 2 was not present.');
 }
 
 settings {

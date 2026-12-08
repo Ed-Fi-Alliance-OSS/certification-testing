@@ -221,6 +221,27 @@ function interventionDurationProblem(event) {
   return d === undefined || d === null || valid ? null : 'interventionDuration, when sent, must be a number >= 0';
 }
 
+// Variables set only by the optional events of "Record Intervention Participation Events"
+// (steps 07, 08, 09). Later scenarios read "unset" as "not recorded".
+const OPTIONAL_EVENT_VARS = [
+  'fifthStudentInterventionAttendanceEventUniqueId',
+  'fifthStudentInterventionAttendanceEventEventDate',
+  'fifthStudentInterventionAttendanceEventCategory',
+  'fifthStudentInterventionAttendanceEventReason',
+  'sixthStudentInterventionAttendanceEventUniqueId',
+  'sixthStudentInterventionAttendanceEventEventDate',
+  'sixthStudentInterventionAttendanceEventCategory',
+  'sessionNotHeldCategory',
+  'seventhStudentInterventionAttendanceEventUniqueId',
+  'seventhStudentInterventionAttendanceEventEventDate',
+  'seventhStudentInterventionAttendanceEventCategory'
+];
+
+// Bruno runtime variables outlive Reset, so a new pass clears what an earlier pass recorded.
+function wipeOptionalEventVars(bru) {
+  OPTIONAL_EVENT_VARS.forEach(k => wipeVar(bru, k));
+}
+
 // Assigned vs delivered dosage, per the Intervention certification calculation table.
 function computeDosageMeasures(assignedMinutes, events, sessionNotHeldCategory) {
   const notHeldCode = sessionNotHeldCategory ? codeValueOf(sessionNotHeldCategory) : null;
@@ -380,6 +401,8 @@ module.exports = {
   codeValueOf,
   isAttendedCategory,
   interventionDurationProblem,
+  OPTIONAL_EVENT_VARS,
+  wipeOptionalEventVars,
   computeDosageMeasures,
   toDosageVars,
   findEventProblems,

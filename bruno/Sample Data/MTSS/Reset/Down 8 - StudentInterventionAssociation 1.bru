@@ -1,5 +1,5 @@
 meta {
-  name: Down 8 - StudentInterventionAssociation 2
+  name: Down 8 - StudentInterventionAssociation 1
   type: http
   seq: 8
 }
@@ -22,11 +22,11 @@ script:pre-request {
   const { setVar, resolveCurrentId } = require('./utils');
 
   // Natural-key lookup; when the record doesn't exist, target a missing id so the API answers 404.
-  setVar(bru, 'tempResetUUID', await resolveCurrentId(bru, 'ed-fi/studentInterventionAssociations', {"studentUniqueId":"99999912","educationOrganizationId":9999999911,"interventionIdentificationCode":"READ-T2-001"}, '00000000000000000000000000000000'));
+  setVar(bru, 'tempResetUUID', await resolveCurrentId(bru, 'ed-fi/studentInterventionAssociations', {"studentUniqueId":"99999911","educationOrganizationId":9999999911,"interventionIdentificationCode":"READ-T2-001"}, '00000000000000000000000000000000'));
 }
 
 script:post-response {
-  console.log(res.status === 204 ? 'StudentInterventionAssociation 2 was deleted.' : 'StudentInterventionAssociation 2 was not present.');
+  console.log(res.status === 204 ? 'StudentInterventionAssociation 1 was deleted.' : 'StudentInterventionAssociation 1 was not present.');
 }
 
 settings {

@@ -62,7 +62,7 @@ folder so one never affects the other (SIS will get its own `SIS/Dependencies` a
 | Folder | Purpose |
 | --- | --- |
 | `MTSS/Dependencies/` | Run once, in order (Dep 1-11): our own school `9999999911` under LEA `255901`, students `99999911`/`99999912` with enrollments, staff `mtss-staff-01`/`02` with assignments, and the two provider descriptors. Persistent. |
-| `MTSS/Reset/` | Deletes everything the MTSS scenarios create (Down 1-13, in order), from any state; 204 = deleted, 404 = not present. Run it to start a new pass from scratch. Dependencies are kept. |
+| `MTSS/Reset/` | Deletes everything the MTSS scenarios create (Down 1-14, in order), from any state; 204 = deleted, 404 = not present. Run it to start a new pass from scratch. Dependencies are kept. |
 | `MTSS/Scenario Steps/<scenario>/` | Vendor actions behind each MTSS certification scenario: `Step N` = the action checked by certification step N, `Sync N` = the "normal synchronization" re-POSTs for Recovery. |
 | `Resources/<Entity> V5/` | Per-entity toolkit (Aux 1-5: lookup by natural key, POST template, PUT, GET by id, DELETE). New: Interventions, StudentInterventionAssociations, StudentInterventionAttendanceEvents, Cohorts V5, StaffCohortAssociations V5. |
 
@@ -86,8 +86,8 @@ records built on them are fully removed by the MTSS scripts and CI cleanup.
 
 **Run order (manual):** `MTSS/Reset` (to start from scratch) → `MTSS/Dependencies` → for each scenario in `MTSS/Scenario Steps`,
 alternate `Step N` with certification step N in `bruno/MTSS`; for Recovery, run
-certification steps 01-07 (PATH 1) or 01-08 (PATH 2), then the `Sync` scripts for your
-path, then certification steps 09-14.
+certification steps 01-08 (PATH 1) or 01-09 (PATH 2), then the `Sync` scripts for your
+path, then certification steps 10-15.
 
 All creates are POSTs (natural-key upserts), so every script can be re-run.
 

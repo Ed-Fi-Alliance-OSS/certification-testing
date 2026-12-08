@@ -52,7 +52,9 @@ script:pre-request {
 }
 
 script:post-response {
-  const { pickSingle, setVars, wipeVars } = require('./utils');
+  const { pickSingle, setVars, wipeVars, wipeOptionalEventVars } = require('./utils');
+  // Optional events start unrecorded in each pass: Bruno runtime variables outlive Reset.
+  wipeOptionalEventVars(bru);
   const { logScenario, logSpecStudentInterventionAttendanceEvent } = require('./logging');
   const entityName = 'StudentInterventionAttendanceEvent';
   const scenarioName = this.req.name;

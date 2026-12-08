@@ -50,7 +50,10 @@
         "sixthStudentInterventionAttendanceEventUniqueId",
         "sixthStudentInterventionAttendanceEventEventDate",
         "sixthStudentInterventionAttendanceEventCategory",
-        "sessionNotHeldCategory"
+        "sessionNotHeldCategory",
+        "seventhStudentInterventionAttendanceEventUniqueId",
+        "seventhStudentInterventionAttendanceEventEventDate",
+        "seventhStudentInterventionAttendanceEventCategory"
       ]
     },
     {
@@ -84,14 +87,16 @@
   ],
   "provides": [],
   "steps": {
+    "05 - [optional] - 5th StudentInterventionAttendanceEvent is deleted.bru": { "optional": true },
     "06 - [optional] - 6th StudentInterventionAttendanceEvent is deleted.bru": { "optional": true },
-    "08 - [PATH 2] 1st StaffCohortAssociation is deleted.bru": {
+    "07 - [optional] - 7th StudentInterventionAttendanceEvent is deleted.bru": { "optional": true },
+    "09 - [PATH 2] 1st StaffCohortAssociation is deleted.bru": {
       "path": { "group": "staff-delivery", "choice": 2 }
     },
-    "13 - [PATH 1] 1st Intervention staffs is valid.bru": {
+    "14 - [PATH 1] 1st Intervention staffs is valid.bru": {
       "path": { "group": "staff-delivery", "choice": 1 }
     },
-    "14 - [PATH 2] 1st StaffCohortAssociation is valid.bru": {
+    "15 - [PATH 2] 1st StaffCohortAssociation is valid.bru": {
       "path": { "group": "staff-delivery", "choice": 2 }
     }
   }
