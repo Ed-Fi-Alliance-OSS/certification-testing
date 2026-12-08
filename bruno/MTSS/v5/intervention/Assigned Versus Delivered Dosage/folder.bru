@@ -32,7 +32,7 @@ docs {
   ## Checks on every attendance event (step 2)
   
   * studentReference, interventionReference, eventDate, attendanceEventCategoryDescriptor present.
-  * `interventionDuration` is a number >= 0 (absences use 0).
+  * `interventionDuration` is a number >= 0 on attended categories; other categories may send 0 or leave it out (counted as 0).
   * `eventDate` is within the intervention's `beginDate` and `endDate`.
   * The event deleted in "Record Intervention Participation Events" step 6 is not present.
   
