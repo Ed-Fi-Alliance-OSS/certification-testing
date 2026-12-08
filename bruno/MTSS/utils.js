@@ -242,6 +242,19 @@ function wipeOptionalEventVars(bru) {
   OPTIONAL_EVENT_VARS.forEach(k => wipeVar(bru, k));
 }
 
+// Recovery: explains a 409 on the Intervention delete. Events still referencing it are usually
+// optional events from an earlier pass that Record step 01 forgot when it was re-run.
+function leftoverEventsMessage(events) {
+  if (!Array.isArray(events) || events.length === 0) return null;
+  const list = events
+    .map(e => `${e.eventDate} ${String(e.attendanceEventCategoryDescriptor || '').split('#').pop()}`)
+    .join(', ');
+  const n = events.length;
+  return `${n} attendance event${n === 1 ? '' : 's'} still reference${n === 1 ? 's' : ''} the 1st Intervention: ${list}. ` +
+    'If they were recorded in an earlier pass, re-run "Record Intervention Participation Events" steps 07–09 ' +
+    'for the events your product holds, then re-run this scenario from step 01.';
+}
+
 // Assigned vs delivered dosage, per the Intervention certification calculation table.
 function computeDosageMeasures(assignedMinutes, events, sessionNotHeldCategory) {
   const notHeldCode = sessionNotHeldCategory ? codeValueOf(sessionNotHeldCategory) : null;
@@ -403,6 +416,7 @@ module.exports = {
   interventionDurationProblem,
   OPTIONAL_EVENT_VARS,
   wipeOptionalEventVars,
+  leftoverEventsMessage,
   computeDosageMeasures,
   toDosageVars,
   findEventProblems,

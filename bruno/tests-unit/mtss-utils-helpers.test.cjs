@@ -163,3 +163,9 @@ it('wipeOptionalEventVars deletes every optional-event variable and nothing else
     assert.ok(mtss.OPTIONAL_EVENT_VARS.includes(k), k);
   }
 });
+
+it('OPTIONAL_EVENT_VARS matches the variables the [optional] Record steps provide', () => {
+  const cfg = require('../MTSS/v5/intervention/Record Intervention Participation Events/scenario.config.json');
+  const fromConfig = cfg.provides.filter(k => /^(fifth|sixth|seventh)/.test(k) || k === 'sessionNotHeldCategory');
+  assert.deepEqual([...mtss.OPTIONAL_EVENT_VARS].sort(), [...fromConfig].sort());
+});

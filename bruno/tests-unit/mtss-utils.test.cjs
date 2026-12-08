@@ -30,6 +30,14 @@ test('sample data matches the Confluence table', () => {
   });
 });
 
+test('a pass with no optional events (no absences, no session not held) reports 0 missed and the same delivered minutes', () => {
+  const attendedOnly = sample.slice(0, 3);
+  assert.deepEqual(u.computeDosageMeasures(900, attendedOnly, undefined), {
+    assigned: 900, delivered: 70, percentDelivered: 7.8, remaining: 830,
+    attended: 3, missed: 0, notHeld: 0, unmapped: []
+  });
+});
+
 test('no session-not-held category gives notHeld 0 and lists the code as unmapped', () => {
   const m = u.computeDosageMeasures(900, sample, undefined);
   assert.equal(m.notHeld, 0);
@@ -63,11 +71,11 @@ test('toDosageVars returns seven flat numbers', () => {
 });
 
 test('findEventProblems reports missing duration, out-of-range date and a deleted key', () => {
-  const bad = [ev('Present', undefined), ev('Present', 10, '2026-08-01'), ev('Unexcused Absence', 0, '2026-09-11')];
+  const bad = [ev('Present', undefined), ev('Present', 10, '2026-08-01'), ev('In Attendance', 30, '2026-09-12')];
   const p = u.findEventProblems(bad, {
     beginDate: '2026-08-24',
     endDate: '2027-05-28',
-    deletedKey: { eventDate: '2026-09-11', category: 'uri://ed-fi.org/AttendanceEventCategoryDescriptor#Unexcused Absence' }
+    deletedKey: { eventDate: '2026-09-12', category: 'uri://ed-fi.org/AttendanceEventCategoryDescriptor#In Attendance' }
   });
   assert.equal(p.length, 3);
 });
@@ -145,11 +153,11 @@ test('findEventProblems: beginDate and endDate are inclusive boundaries', () => 
 });
 
 test('findEventProblems: a deleted key matches date and category code across namespaces', () => {
-  const deletedKey = { eventDate: '2026-09-11', category: 'uri://ed-fi.org/AttendanceEventCategoryDescriptor#Unexcused Absence' };
-  assert.deepEqual(only(ev('Unexcused Absence', 0, '2026-09-11', 'uri://gbisd.edu'), { deletedKey }),
-    ['Event #1 (2026-09-11): this event was deleted earlier and must not be present']);
-  assert.deepEqual(only(ev('Excused Absence', 0, '2026-09-11'), { deletedKey }), []);
-  assert.deepEqual(only(ev('Unexcused Absence', 0, '2026-09-12'), { deletedKey }), []);
+  const deletedKey = { eventDate: '2026-09-12', category: 'uri://ed-fi.org/AttendanceEventCategoryDescriptor#In Attendance' };
+  assert.deepEqual(only(ev('In Attendance', 30, '2026-09-12', 'uri://gbisd.edu'), { deletedKey }),
+    ['Event #1 (2026-09-12): this event was deleted earlier and must not be present']);
+  assert.deepEqual(only(ev('Partial', 30, '2026-09-12'), { deletedKey }), []);
+  assert.deepEqual(only(ev('In Attendance', 30, '2026-09-13'), { deletedKey }), []);
 });
 
 test('findEventProblems: a non-array input has no problems', () => {
@@ -220,3 +228,16 @@ test('dependencyName joins scenario and step', () => {
 });
 
 // fetchRecords / resolveCurrentId are covered for both copies in lookup-helpers.test.cjs.
+
+test('leftoverEventsMessage is null when no event still references the Intervention', () => {
+  assert.equal(u.leftoverEventsMessage([]), null);
+  assert.equal(u.leftoverEventsMessage(undefined), null);
+});
+
+test('leftoverEventsMessage lists each leftover event and points to Record steps 07-09', () => {
+  const msg = u.leftoverEventsMessage([ev('Excused Absence', 0, '2026-09-11'), ev('Unexcused Absence', undefined, '2026-09-15')]);
+  assert.match(msg, /2 attendance events still reference/);
+  assert.match(msg, /2026-09-11 Excused Absence/);
+  assert.match(msg, /2026-09-15 Unexcused Absence/);
+  assert.match(msg, /Record Intervention Participation Events" steps 07.09/);
+});
