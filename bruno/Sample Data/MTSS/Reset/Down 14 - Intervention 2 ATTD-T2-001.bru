@@ -1,7 +1,7 @@
 meta {
-  name: Down 12 - Intervention 1 READ-T2-001
+  name: Down 14 - Intervention 2 ATTD-T2-001
   type: http
-  seq: 12
+  seq: 14
 }
 
 delete {
@@ -22,11 +22,11 @@ script:pre-request {
   const { setVar, resolveCurrentId } = require('./utils');
 
   // Natural-key lookup; when the record doesn't exist, target a missing id so the API answers 404.
-  setVar(bru, 'tempResetUUID', await resolveCurrentId(bru, 'ed-fi/interventions', {"educationOrganizationId":9999999911,"interventionIdentificationCode":"READ-T2-001"}, '00000000000000000000000000000000'));
+  setVar(bru, 'tempResetUUID', await resolveCurrentId(bru, 'ed-fi/interventions', {"educationOrganizationId":9999999911,"interventionIdentificationCode":"ATTD-T2-001"}, '00000000000000000000000000000000'));
 }
 
 script:post-response {
-  console.log(res.status === 204 ? 'Intervention 1 READ-T2-001 was deleted.' : 'Intervention 1 READ-T2-001 was not present.');
+  console.log(res.status === 204 ? 'Intervention 2 ATTD-T2-001 was deleted.' : 'Intervention 2 ATTD-T2-001 was not present.');
 }
 
 settings {

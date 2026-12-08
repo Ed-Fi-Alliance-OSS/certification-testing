@@ -1,7 +1,7 @@
 meta {
-  name: 07 - 1st Intervention is deleted
+  name: 08 - 1st Intervention is deleted
   type: http
-  seq: 7
+  seq: 8
 }
 
 delete {
@@ -31,7 +31,20 @@ script:pre-request {
 }
 
 script:post-response {
-  const { wipeVar } = require('./utils');
+  const { wipeVar, getVar, fetchRecords, leftoverEventsMessage } = require('./utils');
+
+  if (res.status === 409) {
+    // Explain the conflict: list the attendance events that still reference the Intervention.
+    const leftovers = await fetchRecords(bru, 'ed-fi/studentInterventionAttendanceEvents', {
+      educationOrganizationId: getVar(bru, 'firstInterventionEducationOrganizationId'),
+      interventionIdentificationCode: getVar(bru, 'firstInterventionIdentificationCode')
+    });
+    const message = leftoverEventsMessage(leftovers) || 'Another record still references the 1st Intervention; it must hold only the certification records.';
+    console.log(message);
+    test('1st Intervention can be deleted (no record still references it)', () => {
+      expect(res.status, message).to.not.equal(409);
+    });
+  }
 
   if (res.status === 204) {
     console.log('1st Intervention was removed. It must come back after your normal synchronization.');

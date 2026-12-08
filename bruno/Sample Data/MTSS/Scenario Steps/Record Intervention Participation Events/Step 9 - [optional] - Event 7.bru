@@ -1,7 +1,7 @@
 meta {
-  name: Step 7 - Event 5
+  name: Step 9 - [optional] - Event 7
   type: http
-  seq: 8
+  seq: 10
 }
 
 post {
@@ -23,10 +23,8 @@ body:json {
       "educationOrganizationId": 9999999911,
       "interventionIdentificationCode": "READ-T2-001"
     },
-    "eventDate": "2026-09-11",
-    "attendanceEventCategoryDescriptor": "uri://ed-fi.org/AttendanceEventCategoryDescriptor#Excused Absence",
-    "interventionDuration": 0,
-    "attendanceEventReason": "Family emergency"
+    "eventDate": "2026-09-15",
+    "attendanceEventCategoryDescriptor": "uri://ed-fi.org/AttendanceEventCategoryDescriptor#Unexcused Absence"
   }
 }
 
@@ -37,7 +35,7 @@ assert {
 script:post-response {
   const locationHeader = res.headers.Location || res.headers.location;
   if (locationHeader) {
-    bru.setVar('tempFifthStudentInterventionAttendanceEventUUID', locationHeader.split('/').pop());
+    bru.setVar('tempSeventhStudentInterventionAttendanceEventUUID', locationHeader.split('/').pop());
     console.log('StudentInterventionAttendanceEvent data was created correctly.');
   }
 }

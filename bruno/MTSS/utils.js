@@ -221,6 +221,40 @@ function interventionDurationProblem(event) {
   return d === undefined || d === null || valid ? null : 'interventionDuration, when sent, must be a number >= 0';
 }
 
+// Variables set only by the optional events of "Record Intervention Participation Events"
+// (steps 07, 08, 09). Later scenarios read "unset" as "not recorded".
+const OPTIONAL_EVENT_VARS = [
+  'fifthStudentInterventionAttendanceEventUniqueId',
+  'fifthStudentInterventionAttendanceEventEventDate',
+  'fifthStudentInterventionAttendanceEventCategory',
+  'fifthStudentInterventionAttendanceEventReason',
+  'sixthStudentInterventionAttendanceEventUniqueId',
+  'sixthStudentInterventionAttendanceEventEventDate',
+  'sixthStudentInterventionAttendanceEventCategory',
+  'sessionNotHeldCategory',
+  'seventhStudentInterventionAttendanceEventUniqueId',
+  'seventhStudentInterventionAttendanceEventEventDate',
+  'seventhStudentInterventionAttendanceEventCategory'
+];
+
+// Bruno runtime variables outlive Reset, so a new pass clears what an earlier pass recorded.
+function wipeOptionalEventVars(bru) {
+  OPTIONAL_EVENT_VARS.forEach(k => wipeVar(bru, k));
+}
+
+// Recovery: explains a 409 on the Intervention delete. Events still referencing it are usually
+// optional events from an earlier pass that Record step 01 forgot when it was re-run.
+function leftoverEventsMessage(events) {
+  if (!Array.isArray(events) || events.length === 0) return null;
+  const list = events
+    .map(e => `${e.eventDate} ${String(e.attendanceEventCategoryDescriptor || '').split('#').pop()}`)
+    .join(', ');
+  const n = events.length;
+  return `${n} attendance event${n === 1 ? '' : 's'} still reference${n === 1 ? 's' : ''} the 1st Intervention: ${list}. ` +
+    'If they were recorded in an earlier pass, re-run "Record Intervention Participation Events" steps 07–09 ' +
+    'for the events your product holds, then re-run this scenario from step 01.';
+}
+
 // Assigned vs delivered dosage, per the Intervention certification calculation table.
 function computeDosageMeasures(assignedMinutes, events, sessionNotHeldCategory) {
   const notHeldCode = sessionNotHeldCategory ? codeValueOf(sessionNotHeldCategory) : null;
@@ -380,6 +414,9 @@ module.exports = {
   codeValueOf,
   isAttendedCategory,
   interventionDurationProblem,
+  OPTIONAL_EVENT_VARS,
+  wipeOptionalEventVars,
+  leftoverEventsMessage,
   computeDosageMeasures,
   toDosageVars,
   findEventProblems,

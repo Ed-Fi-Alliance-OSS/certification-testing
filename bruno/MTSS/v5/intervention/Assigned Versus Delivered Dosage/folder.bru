@@ -19,8 +19,9 @@ docs {
   ## Prerequisites
   
   * "Assign a Student to an Intervention" steps 1–4 completed.
-  * "Record Intervention Participation Events" steps 1–7 completed, plus step 8
-    if your product records sessions that were not held.
+  * "Record Intervention Participation Events" steps 1–6 completed, plus steps 7
+    and 9 if your product records absences and step 8 if it records sessions that
+    were not held.
   * The `first` Intervention holds only the certification records (other
     students or events on it would change the totals).
   
@@ -49,7 +50,7 @@ docs {
   | Percent delivered       | Delivered ÷ assigned × 100, rounded to one decimal place                                     | 7.8           |
   | Minutes remaining       | Assigned − delivered (can be negative: over-delivery is a finding, not a failure)            | 830           |
   | Sessions attended       | Events with In Attendance, Present, Partial, Tardy or Early departure                        | 3             |
-  | Sessions missed         | Events with Excused Absence or Unexcused Absence                                             | 1             |
+  | Sessions missed         | Events with Excused Absence or Unexcused Absence                                             | 2 (one per absence recorded in steps 7 and 9; 0 if steps 7 and 9 were skipped) |
   | Sessions not held       | Events with the category captured in "Record…" step 8; reported separately, not counted above | 1 (0 if step 8 was skipped) |
   
   Any other category is reported as a warning ("unmapped"); document how your

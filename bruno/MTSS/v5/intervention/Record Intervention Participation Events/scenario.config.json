@@ -33,9 +33,14 @@
     "sixthStudentInterventionAttendanceEventUniqueId",
     "sixthStudentInterventionAttendanceEventEventDate",
     "sixthStudentInterventionAttendanceEventCategory",
-    "sessionNotHeldCategory"
+    "sessionNotHeldCategory",
+    "seventhStudentInterventionAttendanceEventUniqueId",
+    "seventhStudentInterventionAttendanceEventEventDate",
+    "seventhStudentInterventionAttendanceEventCategory"
   ],
   "steps": {
-    "08 - [optional] - 6th StudentInterventionAttendanceEvent is valid.bru": { "optional": true }
+    "07 - [optional] - 5th StudentInterventionAttendanceEvent is valid.bru": { "optional": true },
+    "08 - [optional] - 6th StudentInterventionAttendanceEvent is valid.bru": { "optional": true },
+    "09 - [optional] - 7th StudentInterventionAttendanceEvent is valid.bru": { "optional": true }
   }
 }

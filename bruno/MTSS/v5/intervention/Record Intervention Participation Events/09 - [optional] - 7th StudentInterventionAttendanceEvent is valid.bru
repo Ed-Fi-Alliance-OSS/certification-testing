@@ -1,0 +1,84 @@
+meta {
+  name: 09 - [optional] - 7th StudentInterventionAttendanceEvent is valid
+  type: http
+  seq: 9
+}
+
+get {
+  url: {{resourceBaseUrl}}/ed-fi/studentInterventionAttendanceEvents?studentUniqueId={{firstStudentInterventionAssociationStudentUniqueId}}&educationOrganizationId={{firstInterventionEducationOrganizationId}}&interventionIdentificationCode={{firstInterventionIdentificationCode}}&eventDate=[ENTER SEVENTH EVENT DATE YYYY-MM-DD]&attendanceEventCategoryDescriptor={{seventhStudentInterventionAttendanceEventCategoryEncoded}}&attendanceEventCategoryDescriptor_KEEP_IT_AT_THE_END=[ENTER SEVENTH ATTENDANCE EVENT CATEGORY DESCRIPTOR]
+  body: none
+  auth: inherit
+}
+
+params:query {
+  studentUniqueId: {{firstStudentInterventionAssociationStudentUniqueId}}
+  educationOrganizationId: {{firstInterventionEducationOrganizationId}}
+  interventionIdentificationCode: {{firstInterventionIdentificationCode}}
+  eventDate: [ENTER SEVENTH EVENT DATE YYYY-MM-DD]
+  attendanceEventCategoryDescriptor: {{seventhStudentInterventionAttendanceEventCategoryEncoded}}
+  attendanceEventCategoryDescriptor_KEEP_IT_AT_THE_END: [ENTER SEVENTH ATTENDANCE EVENT CATEGORY DESCRIPTOR]
+}
+
+assert {
+  res.status: eq 200
+  res.body: isArray
+  res.body: isNotEmpty
+  res.body[0].id: isString
+  res.body[0].id: isNotEmpty
+  res.body[0].studentReference.studentUniqueId: isString
+  res.body[0].studentReference.studentUniqueId: isNotEmpty
+  res.body[0].interventionReference.educationOrganizationId: isNumber
+  res.body[0].interventionReference.educationOrganizationId: neq 0
+  res.body[0].interventionReference.interventionIdentificationCode: isString
+  res.body[0].interventionReference.interventionIdentificationCode: isNotEmpty
+  res.body[0].eventDate: isString
+  res.body[0].eventDate: isNotEmpty
+  res.body[0].attendanceEventCategoryDescriptor: isString
+  res.body[0].attendanceEventCategoryDescriptor: isNotEmpty
+}
+
+script:pre-request {
+  const { validateDependency, dependencyName, encodeDescriptorParameter, setVar } = require('./utils');
+  const intervention = dependencyName('Publish and Maintain Intervention Definitions', '01 - 1st Intervention is valid');
+  const student = dependencyName('Assign a Student to an Intervention', '01 - 1st StudentInterventionAssociation is valid');
+  
+  validateDependency(bru, 'firstInterventionEducationOrganizationId', intervention);
+  validateDependency(bru, 'firstInterventionIdentificationCode', intervention);
+  validateDependency(bru, 'firstStudentInterventionAssociationStudentUniqueId', student);
+  
+  setVar(bru, 'seventhStudentInterventionAttendanceEventCategoryEncoded', encodeDescriptorParameter(req.url, 'attendanceEventCategoryDescriptor_KEEP_IT_AT_THE_END'));
+}
+
+script:post-response {
+  const { pickSingle, setVars, wipeVars, interventionDurationProblem } = require('./utils');
+  const { logScenario, logSpecStudentInterventionAttendanceEvent } = require('./logging');
+  const entityName = 'StudentInterventionAttendanceEvent';
+  const scenarioName = this.req.name;
+  const single = pickSingle(res.getBody());
+  
+  if (!single) {
+    wipeVars(bru, [
+      'seventhStudentInterventionAttendanceEventUniqueId',
+      'seventhStudentInterventionAttendanceEventEventDate',
+      'seventhStudentInterventionAttendanceEventCategory'
+    ], entityName, true);
+  }
+
+  test('interventionDuration, when sent, is a number >= 0 (required for attended categories)', () => {
+    const problem = interventionDurationProblem(single);
+    expect(problem, problem || '').to.equal(null);
+  });
+  
+  setVars(bru, {
+    seventhStudentInterventionAttendanceEventUniqueId: single.id,
+    seventhStudentInterventionAttendanceEventEventDate: single.eventDate,
+    seventhStudentInterventionAttendanceEventCategory: single.attendanceEventCategoryDescriptor
+  }, entityName);
+  
+  logScenario(entityName, scenarioName, single, logSpecStudentInterventionAttendanceEvent);
+}
+
+settings {
+  encodeUrl: false
+  timeout: 0
+}

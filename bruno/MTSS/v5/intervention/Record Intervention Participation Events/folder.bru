@@ -13,8 +13,9 @@ docs {
   The StudentInterventionAttendanceEvent is the session-level record of
   delivery: one event per student, intervention, session date and attendance
   category, with the minutes actually delivered (`interventionDuration`). This
-  scenario checks that the provider publishes attended, partial and absent
-  sessions, corrects a duration, and corrects a category (delete + post).
+  scenario checks that the provider publishes attended and partial sessions
+  (and absences, if the product records them), corrects a duration, and
+  deletes an event recorded in error.
 
   ## Prerequisites
 
@@ -32,11 +33,12 @@ docs {
   1. __CREATE__ a `first` StudentInterventionAttendanceEvent: a full session attended (sample: 2026-09-08, In Attendance, 30).
   2. __CREATE__ a `second` StudentInterventionAttendanceEvent: another full session (sample: 2026-09-09, In Attendance, 30).
   3. __CREATE__ a `third` StudentInterventionAttendanceEvent: a partial session (sample: 2026-09-10, Partial, 15).
-  4. __CREATE__ a `fourth` StudentInterventionAttendanceEvent: an absence (sample: 2026-09-11, Unexcused Absence, 0).
+  4. __CREATE__ a `fourth` StudentInterventionAttendanceEvent recorded in error: an attended session on a day with no session (sample: 2026-09-12, In Attendance, 30).
   5. __UPDATE__ the _interventionDuration_ of the `second` event (sample: 25).
   6. __DELETE__ the `fourth` event (recorded in error).
-  7. __CREATE__ a `fifth` StudentInterventionAttendanceEvent: the same session recorded again with the right category (sample: 2026-09-11, Excused Absence, 0).
+  7. __CREATE__ [optional] a `fifth` StudentInterventionAttendanceEvent: an excused absence (sample: 2026-09-11, Excused Absence, 0). Only if your product records absences.
   8. __CREATE__ [optional] a `sixth` StudentInterventionAttendanceEvent: a session that was not held, using your own namespaced category (sample: 2026-09-14, Session Not Held, 0). Required when your product records sessions that don't fit the default categories. A category in the default `uri://ed-fi.org` namespace fails this step.
+  9. __CREATE__ [optional] a `seventh` StudentInterventionAttendanceEvent: an unexcused absence (sample: 2026-09-15, Unexcused Absence, _interventionDuration_ left out). Only if your product records absences.
 
   > Enter the full descriptor URI for each category, for example
   > `uri://ed-fi.org/AttendanceEventCategoryDescriptor#In Attendance`.
@@ -45,20 +47,22 @@ docs {
 
   Values are illustrative; use identifiers that exist in your sandbox.
 
-  | Property Name                     | Required | 1: POST       | 2: POST       | 3: POST                    | 4: POST           | 5: PUT        | 6: DELETE         | 7: POST           | 8: POST [optional] |
-  | --------------------------------- | -------- | ------------- | ------------- | -------------------------- | ----------------- | ------------- | ----------------- | ----------------- | ------------------ |
-  | studentReference.studentUniqueId  | REQUIRED | 604863        | 604863        | 604863                     | 604863            | 604863        | 604863            | 604863            | 604863             |
-  | interventionReference             | REQUIRED | 255901 / READ-T2-001 | 255901 / READ-T2-001 | 255901 / READ-T2-001 | 255901 / READ-T2-001 | 255901 / READ-T2-001 | 255901 / READ-T2-001 | 255901 / READ-T2-001 | 255901 / READ-T2-001 |
-  | eventDate                         | REQUIRED | 2026-09-08    | 2026-09-09    | 2026-09-10                 | 2026-09-11        | 2026-09-09    | 2026-09-11        | 2026-09-11        | 2026-09-14         |
-  | attendanceEventCategoryDescriptor | REQUIRED | In Attendance | In Attendance | Partial                    | Unexcused Absence | In Attendance | Unexcused Absence | Excused Absence   | Session Not Held (provider namespace) |
-  | interventionDuration              | CONDITIONAL | 30            | 30            | 15                         | 0                 | **25**        |                   | 0                 | 0                  |
-  | attendanceEventReason             | CONDITIONAL |               |               | Left early for nurse visit |                   |               |                   | Family emergency  | Interventionist absent |
+  | Property Name                     | Required | 1: POST       | 2: POST       | 3: POST                    | 4: POST       | 5: PUT        | 6: DELETE     | 7: POST [optional] | 8: POST [optional] | 9: POST [optional] |
+  | --------------------------------- | -------- | ------------- | ------------- | -------------------------- | ------------- | ------------- | ------------- | ------------------ | ------------------ | ------------------ |
+  | studentReference.studentUniqueId  | REQUIRED | 604863        | 604863        | 604863                     | 604863        | 604863        | 604863        | 604863             | 604863             | 604863             |
+  | interventionReference             | REQUIRED | 255901 / READ-T2-001 | 255901 / READ-T2-001 | 255901 / READ-T2-001 | 255901 / READ-T2-001 | 255901 / READ-T2-001 | 255901 / READ-T2-001 | 255901 / READ-T2-001 | 255901 / READ-T2-001 | 255901 / READ-T2-001 |
+  | eventDate                         | REQUIRED | 2026-09-08    | 2026-09-09    | 2026-09-10                 | 2026-09-12    | 2026-09-09    | 2026-09-12    | 2026-09-11         | 2026-09-14         | 2026-09-15         |
+  | attendanceEventCategoryDescriptor | REQUIRED | In Attendance | In Attendance | Partial                    | In Attendance | In Attendance | In Attendance | Excused Absence    | Session Not Held (provider namespace) | Unexcused Absence |
+  | interventionDuration              | CONDITIONAL | 30            | 30            | 15                         | 30            | **25**        |               | 0                  | 0                  | (left out)         |
+  | attendanceEventReason             | CONDITIONAL |               |               | Left early for nurse visit |               |               |               | Family emergency   | Interventionist absent |                 |
 
   Notes:
 
   * CONDITIONAL: OPTIONAL in the Data Standard, but certification checks them in specific scenarios where those values are REQUIRED.
-  * The natural key is student + intervention + `eventDate` + `attendanceEventCategoryDescriptor`; correcting the category takes a DELETE and a POST (steps 6 and 7).
+  * The natural key is student + intervention + `eventDate` + `attendanceEventCategoryDescriptor`.
   * `interventionDuration` is required for attended categories (In Attendance, Present, Partial, Tardy, Early departure); absences and other categories send 0 or leave it out.
+  * Absence events (steps 7 and 9) are optional: record them if your product supports absences.
+  * Step 1 starts a new pass: it forgets the optional events (steps 7–9) captured before it. If you re-run step 1, re-run steps 7–9 for the events your product still holds, or "Recovery and Resubmission" will not delete them and its step 8 fails with 409 Conflict.
   * "Session not held" events are excluded from delivered minutes and session counts in Assigned Versus Delivered Dosage.
 
   ## API response format
