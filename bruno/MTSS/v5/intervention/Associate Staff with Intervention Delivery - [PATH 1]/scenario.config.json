@@ -12,5 +12,12 @@
       ]
     }
   ],
-  "provides": ["firstInterventionStaffUniqueIds"]
+  "provides": [
+    "firstInterventionStaffUniqueIds",
+    "firstInterventionEndDate",
+    "firstInterventionMaxDosage",
+    "firstInterventionMinDosage",
+    "firstInterventionMeetingTimesKey",
+    "firstInterventionDiagnosesKey"
+  ]
 }

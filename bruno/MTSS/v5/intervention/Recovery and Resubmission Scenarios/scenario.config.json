@@ -70,7 +70,14 @@
     },
     {
       "scenario": "Associate Staff with Intervention Delivery - [PATH 1]",
-      "vars": ["firstInterventionStaffUniqueIds"]
+      "vars": [
+        "firstInterventionStaffUniqueIds",
+        "firstInterventionEndDate",
+        "firstInterventionMaxDosage",
+        "firstInterventionMinDosage",
+        "firstInterventionMeetingTimesKey",
+        "firstInterventionDiagnosesKey"
+      ]
     },
     {
       "scenario": "Associate Staff with Intervention Delivery - [PATH 2]",
