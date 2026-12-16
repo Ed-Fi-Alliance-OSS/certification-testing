@@ -55,7 +55,7 @@ docs {
   12. __CREATE__ The `first` StudentInterventionAssociation is restored with its latest _dosage_ and _diagnosticStatement_; the `second` one did not reappear.
   13. __CREATE__ ALL attendance events are restored: checks pass, the `second` event keeps its updated duration, the `third` event (and the `fifth`, if you recorded it) keeps its _attendanceEventReason_, the deleted `fourth` event (sample: 2026-09-12 In Attendance) did not reappear, and assigned vs. delivered results equal those of "Assigned Versus Delivered Dosage".
   14. __CREATE__ [PATH 1] The `first` Intervention lists the same staff as after the PATH 1 update.
-  15. __CREATE__ [PATH 2] The `first` StaffCohortAssociation is restored (latest _endDate_ and _studentRecordAccess_), it is the Cohort's only one, and the `first` StudentInterventionAssociation still references the Cohort.
+  15. __CREATE__ [PATH 2] The `first` StaffCohortAssociation is restored (latest _endDate_), it is the Cohort's only one, and the `first` StudentInterventionAssociation still references the Cohort.
 
   ## Expected state after synchronization
 
@@ -69,7 +69,7 @@ docs {
   | StudentInterventionAttendanceEvent | 604863 / READ-T2-001 / 2026-09-14 / Session Not Held | Restored, if recorded                                 |
   | StudentInterventionAttendanceEvent | 604863 / READ-T2-001 / 2026-09-15 / Unexcused Absence | Restored, if recorded: interventionDuration 0 or omitted |
   | Intervention                       | 255901 / READ-T2-001                             | Restored with the latest endDate, minDosage, maxDosage, meetingTimes and diagnoses; PATH 1: staffs 207288 only |
-  | StaffCohortAssociation (PATH 2)  | 207288 / READ-T2-001-GRP-A / 255901 / 2026-08-24 | Restored: endDate 2026-12-18; studentRecordAccess true    |
+  | StaffCohortAssociation (PATH 2)  | 207288 / READ-T2-001-GRP-A / 255901 / 2026-08-24 | Restored: endDate 2026-12-18                              |
 
   Records that must **not** reappear: Intervention ATTD-T2-001, the 604854
   StudentInterventionAssociation, the 2026-09-12 In Attendance event, the

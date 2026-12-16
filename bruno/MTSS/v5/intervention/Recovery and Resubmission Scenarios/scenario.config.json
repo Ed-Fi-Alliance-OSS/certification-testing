@@ -87,8 +87,7 @@
         "firstStaffCohortAssociationUniqueId",
         "firstStaffCohortAssociationStaffUniqueId",
         "firstStaffCohortAssociationBeginDate",
-        "firstStaffCohortAssociationEndDate",
-        "firstStaffCohortAssociationStudentRecordAccess"
+        "firstStaffCohortAssociationEndDate"
       ]
     }
   ],

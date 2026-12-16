@@ -210,15 +210,14 @@ function isAttendedCategory(descriptor) {
   return ATTENDED_CODES.includes(codeValueOf(descriptor));
 }
 
-// interventionDuration is required on attended events; any other category may send 0 or leave
-// it out (the ODS/API omits nulls, so missing and null are the same). A value that is sent must be valid.
+// interventionDuration is required and greater than 0 on attended events; any other category may
+// send 0 or leave it out (the ODS/API omits nulls, so missing and null are the same).
 function interventionDurationProblem(event) {
   const d = event ? event.interventionDuration : undefined;
-  const valid = typeof d === 'number' && d >= 0;
   if (isAttendedCategory(event && event.attendanceEventCategoryDescriptor)) {
-    return valid ? null : 'interventionDuration is required for attended categories and must be a number >= 0';
+    return typeof d === 'number' && d > 0 ? null : 'interventionDuration is required for attended categories and must be a number > 0';
   }
-  return d === undefined || d === null || valid ? null : 'interventionDuration, when sent, must be a number >= 0';
+  return d === undefined || d === null || (typeof d === 'number' && d >= 0) ? null : 'interventionDuration, when sent, must be a number >= 0';
 }
 
 // Variables set only by the optional events of "Record Intervention Participation Events"

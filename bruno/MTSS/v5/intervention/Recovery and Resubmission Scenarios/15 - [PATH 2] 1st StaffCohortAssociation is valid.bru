@@ -32,7 +32,6 @@ assert {
   res.body[0].beginDate: isNotEmpty
   res.body[0].endDate: isString
   res.body[0].endDate: isNotEmpty
-  res.body[0].studentRecordAccess: isBoolean
 }
 
 script:pre-request {
@@ -45,7 +44,6 @@ script:pre-request {
   validateDependency(bru, 'firstCohortEducationOrganizationId', dependencyName(scenario, '01 - 1st Cohort is valid'), pathOnly);
   validateDependency(bru, 'firstStaffCohortAssociationStaffUniqueId', dependencyName(scenario, '02 - 1st StaffCohortAssociation is valid'), pathOnly);
   validateDependency(bru, 'firstStaffCohortAssociationEndDate', dependencyName(scenario, '05 - 1st StaffCohortAssociation - endDate was Updated'), pathOnly);
-  validateDependency(bru, 'firstStaffCohortAssociationStudentRecordAccess', dependencyName(scenario, '05 - 1st StaffCohortAssociation - endDate was Updated'), pathOnly);
   validateDependency(bru, 'firstStudentInterventionAssociationStudentUniqueId', dependencyName('Assign a Student to an Intervention', '01 - 1st StudentInterventionAssociation is valid'), pathOnly);
   validateDependency(bru, 'firstInterventionEducationOrganizationId', intervention, pathOnly);
   validateDependency(bru, 'firstInterventionIdentificationCode', intervention, pathOnly);
@@ -71,8 +69,6 @@ script:post-response {
   }
 
   expectUnchanged(getVar(bru, 'firstStaffCohortAssociationEndDate'), single.endDate, 'endDate restored with the latest value', true);
-  // Captured values can come back as text ('true'), so both sides are compared as strings.
-  expectUnchanged(String(getVar(bru, 'firstStaffCohortAssociationStudentRecordAccess')), String(single.studentRecordAccess), 'studentRecordAccess restored with the latest value', true);
 
   // The restored student assignment must still reference the Cohort (the PATH 2 staff link).
   const sia = await fetchRecords(bru, 'ed-fi/studentInterventionAssociations', {

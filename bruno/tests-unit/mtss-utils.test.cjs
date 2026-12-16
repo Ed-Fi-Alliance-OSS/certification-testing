@@ -113,16 +113,18 @@ test('findEventProblems: missing attendanceEventCategoryDescriptor', () => {
   assert.deepEqual(only(e), ['Event #1 (2026-09-08): missing attendanceEventCategoryDescriptor']);
 });
 
-const ATT = 'Event #1 (2026-09-08): interventionDuration is required for attended categories and must be a number >= 0';
+const ATT = 'Event #1 (2026-09-08): interventionDuration is required for attended categories and must be a number > 0';
 const SENT = 'Event #1 (2026-09-08): interventionDuration, when sent, must be a number >= 0';
 
-test('findEventProblems: attended categories require a number >= 0', () => {
+test('findEventProblems: attended categories require a number > 0', () => {
   assert.deepEqual(only(ev('Present', -1)), [ATT]);
   assert.deepEqual(only(ev('Present', '30')), [ATT]);
   assert.deepEqual(only(ev('In Attendance', undefined)), [ATT]);
   assert.deepEqual(only(ev('Tardy', null)), [ATT]);
   assert.deepEqual(only(ev('In Attendance', undefined, '2026-09-08', 'uri://gbisd.edu')), [ATT]);
-  assert.deepEqual(only(ev('Partial', 0)), []);
+  assert.deepEqual(only(ev('Partial', 0)), [ATT]);
+  assert.deepEqual(only(ev('In Attendance', 0, '2026-09-08', 'uri://gbisd.edu')), [ATT]);
+  assert.deepEqual(only(ev('Partial', 1)), []);
 });
 
 test('findEventProblems: absences and provider categories accept 0, null or a missing duration', () => {
