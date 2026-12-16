@@ -1,8 +1,9 @@
 /**
  * Centralized logging module for the MTSS collection.
  *
- * Every function shared with bruno/SIS/logging.js is an identical copy (the Bruno sandbox
- * blocks require() from parent folders, so each collection carries its own). MTSS-only:
+ * Everything shared with bruno/SIS/logging.js is an identical copy (the Bruno sandbox blocks
+ * require() from parent folders, so each collection carries its own), except logSpecCohorts:
+ * MTSS doesn't certify cohortDescription and cohortScopeDescriptor, so it doesn't log them. MTSS-only:
  * logSpecIntervention, logSpecStudentInterventionAssociation,
  * logSpecStudentInterventionAttendanceEvent and logDosageMeasures.
  * bruno/tests-unit/mtss-logging-functions.test.cjs enforces the parity.
@@ -336,8 +337,6 @@ const logSpecCohorts = {
   educationOrganizationId: r => r?.educationOrganizationReference?.educationOrganizationId,
   cohortIdentifier: 'cohortIdentifier',
   cohortTypeDescriptor: r => extractDescriptor(r.cohortTypeDescriptor),
-  cohortDescription: 'cohortDescription',
-  cohortScopeDescriptor: r => extractDescriptor(r.cohortScopeDescriptor),
 };
 
 const logSpecCourses = {

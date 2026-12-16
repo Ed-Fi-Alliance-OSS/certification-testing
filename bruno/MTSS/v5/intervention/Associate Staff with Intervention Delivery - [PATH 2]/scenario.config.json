@@ -16,7 +16,6 @@
     "firstStaffCohortAssociationStaffUniqueId",
     "firstStaffCohortAssociationBeginDate",
     "firstStaffCohortAssociationEndDate",
-    "firstStaffCohortAssociationStudentRecordAccess",
     "secondStaffCohortAssociationUniqueId",
     "secondStaffCohortAssociationStaffUniqueId",
     "secondStaffCohortAssociationBeginDate"

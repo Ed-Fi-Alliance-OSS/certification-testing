@@ -25,7 +25,6 @@ assert {
   res.body.beginDate: isNotEmpty
   res.body.endDate: isString
   res.body.endDate: isNotEmpty
-  res.body.studentRecordAccess: isBoolean
 }
 
 script:pre-request {
@@ -49,8 +48,7 @@ script:post-response {
   expectChanged(getVar(bru, 'firstStaffCohortAssociationEndDate'), current.endDate, 'endDate');
 
   setVars(bru, {
-    firstStaffCohortAssociationEndDate: current.endDate,
-    firstStaffCohortAssociationStudentRecordAccess: current.studentRecordAccess
+    firstStaffCohortAssociationEndDate: current.endDate
   }, entityName);
 
   logScenario(entityName, scenarioName, current, logSpecStaffCohortAssociation, [

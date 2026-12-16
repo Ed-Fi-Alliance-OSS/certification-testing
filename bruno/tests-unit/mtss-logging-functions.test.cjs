@@ -40,10 +40,11 @@ const silent = fn => {
   try { return { value: fn(), lines }; } finally { Object.assign(console, { info, error }); }
 };
 
-test('logging.js shares every SIS function unchanged and adds only the MTSS specs', () => {
+// logSpecCohorts differs on purpose: SIS certifies the Cohort description and scope, MTSS doesn't.
+test('logging.js shares every SIS function unchanged except logSpecCohorts, and adds only the MTSS specs', () => {
   const sis = require('../SIS/logging.js');
   const differ = Object.keys(sis).filter(k => k in log && source(sis[k]) !== source(log[k]));
-  assert.deepEqual(differ, []);
+  assert.deepEqual(differ, ['logSpecCohorts']);
   assert.deepEqual(Object.keys(sis).filter(k => !(k in log)), [], 'every SIS export also exists in MTSS');
   assert.deepEqual(Object.keys(log).filter(k => !(k in sis)).sort(), [...MTSS_ONLY].sort());
 });

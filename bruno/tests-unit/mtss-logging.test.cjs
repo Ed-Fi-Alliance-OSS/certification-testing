@@ -21,6 +21,17 @@ test('logSpecIntervention extracts keys, descriptors and joined collections', ()
   assert.equal(o.staffs, '207288,207289');
 });
 
+test('logSpecCohorts logs only the certified Cohort fields', () => {
+  assert.deepEqual(Object.keys(log.logSpecCohorts).sort(), ['cohortIdentifier', 'cohortTypeDescriptor', 'educationOrganizationId']);
+  const o = log.buildLogObject({
+    id: 'c1',
+    cohortIdentifier: 'READ-T2-001-GRP-A',
+    educationOrganizationReference: { educationOrganizationId: 255901 },
+    cohortTypeDescriptor: 'uri://ed-fi.org/CohortTypeDescriptor#Academic Intervention'
+  }, log.logSpecCohorts);
+  assert.deepEqual([o.cohortIdentifier, o.educationOrganizationId, o.cohortTypeDescriptor], ['READ-T2-001-GRP-A', 255901, 'Academic Intervention']);
+});
+
 test('logSpecStudentInterventionAssociation extracts student, intervention, dosage, cohort', () => {
   const o = log.buildLogObject({
     studentReference: { studentUniqueId: '604863' },

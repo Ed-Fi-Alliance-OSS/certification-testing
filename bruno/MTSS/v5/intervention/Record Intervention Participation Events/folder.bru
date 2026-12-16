@@ -60,7 +60,7 @@ docs {
 
   * CONDITIONAL: OPTIONAL in the Data Standard, but certification checks them in specific scenarios where those values are REQUIRED.
   * The natural key is student + intervention + `eventDate` + `attendanceEventCategoryDescriptor`.
-  * `interventionDuration` is required for attended categories (In Attendance, Present, Partial, Tardy, Early departure); absences and other categories send 0 or leave it out.
+  * `interventionDuration` is required and must be greater than 0 for attended categories (In Attendance, Present, Partial, Tardy, Early departure), including the step 5 update; absences and other categories send 0 or leave it out.
   * Absence events (steps 7 and 9) are optional: record them if your product supports absences.
   * Step 1 starts a new pass: it forgets the optional events (steps 7–9) captured before it. If you re-run step 1, re-run steps 7–9 for the events your product still holds, or "Recovery and Resubmission" will not delete them and its step 8 fails with 409 Conflict.
   * "Session not held" events are excluded from delivered minutes and session counts in Assigned Versus Delivered Dosage.
