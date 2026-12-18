@@ -44,13 +44,16 @@ Run the scenarios in this order (folder `meta.seq`):
 4. Assigned Versus Delivered Dosage
 5. Associate Staff with Intervention Delivery - [PATH 1] **or**
 6. Associate Staff with Intervention Delivery - [PATH 2]
-7. Recovery and Resubmission Scenarios (always last: it deletes and re-checks your data)
+7. Recovery and Resubmission Scenarios (always last: it deletes and re-checks your data; run by the Ed-Fi reviewer, every step optional)
 
 ## Paths and optional steps
 
 - `[PATH N]`: complete **one** path of the "staff-delivery" group. Steps tagged with
-  a path in other scenarios (for example Recovery) are required only for that path.
+  a path in other scenarios (for example Recovery) belong to that path only.
 - `[optional]`: run the step only if it applies to your product.
+- "Recovery and Resubmission Scenarios": every step is optional, whatever its name,
+  because the Ed-Fi reviewer picks the steps to run. Admin App does not count it
+  toward "scenarios successful" or Send to Review.
 
 Each scenario folder has a `scenario.config.json` (schema:
 `../schemas/scenario-config.schema.json`) that records paths, optional steps, and the

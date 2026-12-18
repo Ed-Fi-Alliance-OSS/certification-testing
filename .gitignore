@@ -14,6 +14,7 @@ local-artifacts
 docs/atlassian-jira-issues/
 docs/superpowers/plans/
 docs/superpowers/specs/
+docs/superpowers/tickets/
 docs/copilot/plans/
 docs/copilot/specs/
 bruno/docs/diagrams/*.png

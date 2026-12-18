@@ -11,10 +11,21 @@ docs {
   # v5 Intervention > Recovery and Resubmission Scenarios
 
   Checks that the provider recovers from synchronization failures or missing
-  records. Steps 1–9 **delete** a subset of the records you published (with your
-  own credentials). You then run your **normal synchronization** (not
-  hand-crafted API calls), and steps 10–15 confirm the restored data matches what
-  was there before.
+  records. Steps 1–9 **delete** a subset of the records the provider published
+  (with the same API client that published them). The provider then runs its
+  **normal synchronization** (not hand-crafted API calls), and steps 10–15
+  confirm the restored data matches what was there before.
+
+  > **Run by the Ed-Fi reviewer.** The reviewer runs this scenario on demand,
+  > from Bruno or another tool, and picks the steps that apply to each vendor.
+  > Every step is optional, so Admin App does not count this scenario toward
+  > "scenarios successful" or Send to Review. Vendors may still run it in Bruno
+  > to rehearse.
+
+  > **Step order still matters when only some steps run.** Step 8 (delete the
+  > `first` Intervention) fails with 409 Conflict while other records still
+  > reference it, and its message names the attendance events left behind.
+  > Run steps 1–7 first, or skip step 8.
 
   > **Run this scenario last.** After it runs, ids captured by the earlier
   > scenarios point at deleted records, so earlier steps can't be re-run without
